@@ -1,0 +1,43 @@
+<idea-plugin>
+    <id>com.eventcat</id>
+    <name>EventCat</name>
+    <version>1.0.0</version>
+    <vendor>EventCat</vendor>
+
+    <description><![CDATA[
+        Real-time viewer for the Android <b>events</b> log buffer inside Android Studio.
+        <ul>
+          <li>Streams <code>adb logcat -b events -v threadtime,descriptive</code></li>
+          <li>Key-value &amp; regex filters (tag / pid / message / time)</li>
+          <li>Event-name coloring, keyword highlighting, custom highlight rules</li>
+          <li>Pause / resume, clear, auto-scroll, export, multi-tab</li>
+        </ul>
+    ]]></description>
+
+    <change-notes><![CDATA[1.0.0 - Initial version.]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="EventCat"
+                    anchor="bottom"
+                    secondary="true"
+                    icon="AllIcons.Toolwindows.ToolWindowRun"
+                    factoryClass="com.eventcat.EventCatToolWindowFactory"/>
+        <applicationConfigurable
+                parentId="tools"
+                instance="com.eventcat.settings.EventCatSettingsConfigurable"
+                id="com.eventcat.settings"
+                displayName="EventCat"/>
+        <applicationService serviceImplementation="com.eventcat.settings.EventCatSettings"/>
+    </extensions>
+
+    <actions>
+        <action id="EventCat.OpenToolWindow"
+                class="com.eventcat.actions.OpenEventCatAction"
+                text="EventCat"
+                description="Open the EventCat tool window">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
